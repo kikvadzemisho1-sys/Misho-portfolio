@@ -3,306 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Misho Kikvadze | Web & Android App Developer</title>
+  <title>Misho Kikvadze — Web & Android App Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-hover: #1f2630;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --bg: #07090e;
+      --surface: rgba(17, 22, 33, 0.72);
+      --surface-solid: #111621;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
       --green: #10b981;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Inter', -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(129, 140, 248, 0.10), transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
 
     .container {
-      max-width: 1050px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 22px;
     }
 
-    /* Header */
+    /* Navbar */
     header {
-      border-bottom: 1px solid var(--border);
-      background: rgba(13, 17, 23, 0.9);
-      backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
       z-index: 100;
+      background: rgba(7, 9, 14, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
+      height: 72px;
     }
 
     .logo {
+      font-family: 'JetBrains Mono', monospace;
       font-weight: 700;
       font-size: 1.15rem;
-      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .logo span {
-      color: var(--accent);
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
     }
 
     .nav-links {
       display: flex;
-      gap: 20px;
-      font-size: 0.95rem;
+      gap: 24px;
+      font-size: 0.92rem;
       color: var(--muted);
+      font-weight: 500;
     }
 
-    .nav-links a:hover {
-      color: var(--text);
-    }
+    .nav-links a:hover { color: var(--text); }
 
     .lang-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.85rem;
-      transition: 0.2s;
+      font-size: 0.82rem;
+      transition: 0.25s;
     }
 
     .lang-btn:hover {
-      border-color: var(--accent);
+      background: var(--accent);
+      color: #07090e;
     }
 
     /* Hero */
     .hero {
-      padding: 80px 0 60px;
-      border-bottom: 1px solid var(--border);
+      padding: 90px 0 75px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 40px;
+      align-items: center;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.12);
-      color: var(--green);
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.1);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      margin-bottom: 18px;
+      color: #34d399;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
     .hero h1 {
-      font-size: 2.6rem;
-      line-height: 1.2;
-      margin-bottom: 16px;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .hero p {
       color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 680px;
-      margin-bottom: 28px;
+      font-size: 1.08rem;
+      margin-bottom: 30px;
+      max-width: 580px;
     }
 
-    .hero-btns {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
     }
 
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
       color: #fff;
-      padding: 12px 22px;
-      border-radius: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
       font-weight: 600;
-      transition: 0.2s;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+      transition: 0.25s;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-primary:hover {
-      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.4);
     }
 
-    .btn-secondary {
+    .btn-ghost {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 12px 22px;
-      border-radius: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
       font-weight: 600;
-      transition: 0.2s;
+      font-size: 0.95rem;
+      transition: 0.25s;
+      cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--muted);
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
     }
 
-    /* Sections */
-    section {
-      padding: 60px 0;
+    /* Terminal Preview Box in Hero */
+    .terminal-card {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .terminal-top {
+      background: #161b22;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       border-bottom: 1px solid var(--border);
     }
 
-    .section-title {
-      font-size: 1.7rem;
-      margin-bottom: 10px;
-    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
 
-    .section-subtitle {
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
       color: var(--muted);
-      margin-bottom: 34px;
+      margin-left: 6px;
     }
 
-    /* Featured App Card */
-    .featured-card {
-      background: linear-gradient(145deg, #161b22, #111827);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 28px;
-      margin-bottom: 34px;
+    .terminal-body {
+      padding: 20px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.75;
     }
 
-    .featured-tag {
+    .t-key { color: #38bdf8; }
+    .t-str { color: #34d399; }
+    .t-com { color: #64748b; }
+
+    /* Sections */
+    section { padding: 70px 0; }
+
+    .section-head {
+      margin-bottom: 38px;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
       color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
       margin-bottom: 8px;
     }
 
-    .featured-card h3 {
-      font-size: 1.45rem;
-      margin-bottom: 10px;
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
     }
 
-    .featured-card p {
+    /* Featured Riff Lab Card */
+    .featured-box {
+      background: linear-gradient(145deg, rgba(17, 24, 39, 0.9), rgba(30, 27, 75, 0.45));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-box h3 {
+      font-size: 1.55rem;
+      margin: 10px 0 12px;
+    }
+
+    .featured-box p {
       color: var(--muted);
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
     }
 
-    .tags {
+    .chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
 
-    .tag {
-      background: rgba(59, 130, 246, 0.12);
-      color: #93c5fd;
+    .chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 500;
+      color: #e2e8f0;
     }
 
-    /* Grid */
-    .grid {
+    /* Mini App UI Mockup inside Featured Card */
+    .phone-mock {
+      background: #090d16;
+      border: 2px solid #283142;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .slot-item {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+
+    .slot-item.busy {
+      background: rgba(129, 140, 248, 0.12);
+      border-left-color: var(--accent-2);
+    }
+
+    .slot-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* Bento Grid */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
       gap: 20px;
     }
 
-    .card {
+    .bento-card {
       background: var(--surface);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px;
+      border-radius: 14px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: 0.2s;
+      transition: all 0.25s ease;
     }
 
-    .card:hover {
-      background: var(--surface-hover);
-      border-color: #484f58;
-      transform: translateY(-2px);
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-glow);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
-    .card h3 {
-      font-size: 1.15rem;
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 16px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .bento-card h3 {
+      font-size: 1.18rem;
       margin-bottom: 8px;
     }
 
-    .card p {
+    .bento-card p {
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
-    .card-links {
+    .card-footer {
       display: flex;
-      gap: 14px;
-      font-size: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--accent);
     }
 
-    .card-links a:hover {
-      text-decoration: underline;
+    .link-accent { color: var(--accent); }
+    .link-accent:hover { text-decoration: underline; }
+    .link-muted { color: var(--muted); }
+    .link-muted:hover { color: var(--text); }
+
+    /* Services Pricing Cards */
+    .price-tag {
+      font-family: 'JetBrains Mono', monospace;
+      color: #34d399;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
-    /* Services & Skills */
-    .skills-wrap {
+    /* Skills */
+    .skills-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .skill-pill {
+    .skill-badge {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
       font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .skill-badge:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Footer */
     footer {
-      padding: 50px 0;
+      border-top: 1px solid var(--border);
+      padding: 65px 0;
       text-align: center;
+      background: rgba(7, 9, 14, 0.9);
     }
 
-    .contact-links {
+    .footer-btns {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 14px;
-      margin-top: 22px;
+      margin-top: 26px;
     }
 
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 2rem; }
+    /* Scroll Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 55px; }
+      .featured-box { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.25rem; }
       .nav-links { display: none; }
     }
   </style>
@@ -311,15 +496,15 @@
 
   <header>
     <div class="container nav">
-      <div class="logo">Misho<span>.dev</span></div>
+      <a href="#" class="logo"><span class="logo-dot"></span> Misho.dev</a>
       <div class="nav-right">
         <nav class="nav-links">
           <a href="#projects" data-en="Projects" data-ge="პროექტები">Projects</a>
           <a href="#services" data-en="Services" data-ge="სერვისები">Services</a>
-          <a href="#skills" data-en="Skills" data-ge="უნარები">Skills</a>
+          <a href="#skills" data-en="Stack" data-ge="ტექნოლოგიები">Stack</a>
           <a href="#contact" data-en="Contact" data-ge="კონტაქტი">Contact</a>
         </nav>
-        <button class="lang-btn" id="langToggle">GE / EN</button>
+        <button class="lang-btn" id="langToggle">ქართული / EN</button>
       </div>
     </div>
   </header>
@@ -327,193 +512,283 @@
   <main class="container">
     <!-- HERO -->
     <section class="hero">
-      <div class="badge" data-en="Available for Freelance & Junior Roles" data-ge="ხელმისაწვდომი ვარ შეკვეთებისა და პროექტებისთვის">
-        Available for Freelance & Junior Roles
+      <div>
+        <div class="status-pill">
+          <span class="pulse"></span>
+          <span data-en="Open to Projects & Junior Opportunities" data-ge="ღია ვარ პროექტებისა და შემოთავაზებებისთვის">
+            Open to Projects & Junior Opportunities
+          </span>
+        </div>
+        <h1>
+          <span data-en="Building Fast" data-ge="ვქმნი სწრაფ">Building Fast</span>
+          <span class="gradient-text" data-en="Web & Android Solutions" data-ge="ვებ და Android გადაწყვეტილებებს">
+            Web & Android Solutions
+          </span>
+        </h1>
+        <p data-en="I'm Misho Kikvadze — a Front-End & AI-Assisted App Builder in Tbilisi. I create responsive business websites, digital QR menus, and custom internal Android scheduling apps that save businesses time and monthly fees."
+           data-ge="მე ვარ მიშო კიკვაძე — Front-End და AI-ინსტრუმენტებზე ორიენტირებული დეველოპერი თბილისიდან. ვქმნი მობილურზე მორგებულ ბიზნეს-საიტებს, ციფრულ QR-მენიუებსა და შიდა სამართავ Android აპლიკაციებს.">
+          I'm Misho Kikvadze — a Front-End & AI-Assisted App Builder in Tbilisi. I create responsive business websites, digital QR menus, and custom internal Android scheduling apps that save businesses time and monthly fees.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary" data-en="Explore Projects" data-ge="პროექტების ნახვა">Explore Projects</a>
+          <a href="#contact" class="btn-ghost" data-en="Get in Touch" data-ge="დამიკავშირდით">Get in Touch</a>
+        </div>
       </div>
-      <h1 data-en="Hi, I'm Misho Kikvadze — Web & Android App Builder" data-ge="გამარჯობა, მე ვარ მიშო კიკვაძე — ვებ და Android აპლიკაციების შემქმნელი">
-        Hi, I'm Misho Kikvadze — Web & Android App Builder
-      </h1>
-      <p data-en="I build fast, mobile-friendly landing pages, digital QR menus, and custom internal Android scheduling apps for small businesses using modern Front-End tools and AI-assisted development workflows." data-ge="ვქმნი სწრაფ, მობილურზე მორგებულ სავიზიტო ვებსაიტებს, ციფრულ QR-მენიუებსა და ბიზნესის შიდა სამართავ Android აპლიკაციებს თანამედროვე Front-End და AI ხელსაწყოების გამოყენებით.">
-        I build fast, mobile-friendly landing pages, digital QR menus, and custom internal Android scheduling apps for small businesses using modern Front-End tools and AI-assisted development workflows.
-      </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn-primary" data-en="View My Work" data-ge="ნამუშევრების ნახვა">View My Work</a>
-        <a href="https://github.com/kikvadzemisho1-sys" target="_blank" class="btn-secondary">GitHub Profile</a>
+
+      <!-- Code/Profile Card -->
+      <div class="terminal-card">
+        <div class="terminal-top">
+          <span class="dot r"></span>
+          <span class="dot y"></span>
+          <span class="dot g"></span>
+          <span class="terminal-title">misho.config.json</span>
+        </div>
+        <div class="terminal-body">
+          <div><span class="t-com">// Developer Profile</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Misho Kikvadze"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-str">"Tbilisi, Georgia"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"focus"</span>: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Landing Pages & QR Menus"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"Internal Android Apps"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"AI-Assisted Workflows"</span></div>
+          <div>&nbsp;&nbsp;],</div>
+          <div>&nbsp;&nbsp;<span class="t-key">"languages"</span>: <span class="t-str">"GE / EN / RU"</span></div>
+          <div>}</div>
+        </div>
       </div>
     </section>
 
     <!-- PROJECTS -->
-    <section id="projects">
-      <h2 class="section-title" data-en="Featured Projects" data-ge="გამორჩეული პროექტები">Featured Projects</h2>
-      <p class="section-subtitle" data-en="Real-world internal tools, business landing pages, and front-end builds." data-ge="რეალური ბიზნეს-აპლიკაციები, სავიზიტო გვერდები და ვებ-პროექტები.">
-        Real-world internal tools, business landing pages, and front-end builds.
-      </p>
+    <section id="projects" class="reveal">
+      <div class="section-head">
+        <div class="section-label" data-en="Portfolio" data-ge="პორტფოლიო">Portfolio</div>
+        <h2 class="section-title" data-en="Selected Work & Case Studies" data-ge="შერჩეული ნამუშევრები">Selected Work & Case Studies</h2>
+      </div>
 
-      <!-- Featured Android App -->
-      <div class="featured-card">
-        <div class="featured-tag" data-en="Real Business Case • Android Studio" data-ge="რეალური პროექტი • Android Studio">
-          Real Business Case • Android Studio
+      <!-- Featured Case Study: Riff Lab -->
+      <div class="featured-box">
+        <div>
+          <div class="section-label" data-en="Featured B2B Android App" data-ge="მთავარი ბიზნეს-აპლიკაცია">Featured B2B Android App</div>
+          <h3 data-en="Riff Lab — Staff Booking & Calendar App" data-ge="Riff Lab — პერსონალის ჯავშნებისა და კალენდრის აპლიკაცია">
+            Riff Lab — Staff Booking & Calendar App
+          </h3>
+          <p data-en="Custom internal Android application built for a rehearsal studio owner and staff in Tbilisi. Replaces paper notebooks with a clean mobile schedule for band bookings, room allocation, and time tracking — with zero monthly subscription fees."
+             data-ge="თბილისის სარეპეტიციო სტუდიის მფლობელისა და პერსონალისთვის შექმნილი შიდა Android აპლიკაცია. ანაცვლებს ქაღალდის რვეულს და ამარტივებს ბენდების ჯავშნებისა და საათების კონტროლს — ყოველთვიური გადასახადების გარეშე.">
+            Custom internal Android application built for a rehearsal studio owner and staff in Tbilisi. Replaces paper notebooks with a clean mobile schedule for band bookings, room allocation, and time tracking — with zero monthly subscription fees.
+          </p>
+          <div class="chip-row">
+            <span class="chip">Android Studio</span>
+            <span class="chip">Claude AI Workflow</span>
+            <span class="chip">Internal B2B Tool</span>
+            <span class="chip">Brand Identity</span>
+            <span class="chip">QA Tested</span>
+          </div>
+          <a href="#contact" class="btn-primary" style="display:inline-block; padding: 10px 18px; font-size: 0.88rem;"
+             data-en="Ask for Live App Demo" data-ge="მოითხოვეთ აპლიკაციის დემო">Ask for Live App Demo</a>
         </div>
-        <h3 data-en="Riff Lab — Staff Booking & Schedule Management App" data-ge="Riff Lab — პერსონალის ჯავშნებისა და გრაფიკის სამართავი აპლიკაცია">
-          Riff Lab — Staff Booking & Schedule Management App
-        </h3>
-        <p data-en="A dedicated internal Android application developed for a rehearsal studio owner and staff in Tbilisi to manage band bookings, time slots, and daily schedules without paper notebooks or monthly SaaS fees." data-ge="თბილისში მოქმედი სარეპეტიციო სტუდიის მფლობელისა და პერსონალისთვის შექმნილი შიდა Android აპლიკაცია, რომელიც ამარტივებს ბენდების ჯავშნების, საათებისა და გრაფიკის მართვას ყოველთვიური გადასახადების გარეშე.">
-          A dedicated internal Android application developed for a rehearsal studio owner and staff in Tbilisi to manage band bookings, time slots, and daily schedules without paper notebooks or monthly SaaS fees.
-        </p>
-        <div class="tags">
-          <span class="tag">Android Studio</span>
-          <span class="tag">UI/UX Layout</span>
-          <span class="tag">AI-Assisted Dev (Claude)</span>
-          <span class="tag">Manual QA & Testing</span>
-          <span class="tag">Brand Logo Design</span>
-        </div>
-        <div class="card-links">
-          <a href="#contact" data-en="Request Demo / Video Preview →" data-ge="მოითხოვეთ დემო / ვიდეო ჩვენება →">Request Demo / Video Preview →</a>
+
+        <!-- Visual App Preview -->
+        <div class="phone-mock">
+          <div class="mock-header">
+            <span>RIFF LAB • STAFF</span>
+            <span>DEC 2026</span>
+          </div>
+          <div class="slot-item busy">
+            <div class="slot-time">14:00 - 16:00 • Room A</div>
+            <strong>Booked — Metal Band Rehearsal</strong>
+          </div>
+          <div class="slot-item">
+            <div class="slot-time">16:30 - 18:30 • Room A</div>
+            <span style="color:#34d399;">● Available Slot</span>
+          </div>
+          <div class="slot-item busy">
+            <div class="slot-time">19:00 - 22:00 • Main Hall</div>
+            <strong>Booked — Full Session + Sound</strong>
+          </div>
         </div>
       </div>
 
-      <!-- Web Projects Grid -->
-      <div class="grid">
-        <div class="card">
+      <!-- Web Demos Grid -->
+      <div class="bento-grid">
+        <div class="bento-card">
           <div>
+            <div class="card-icon">01</div>
             <h3>Moto Adventures</h3>
-            <p data-en="Responsive landing page built for motorcycle tours and enthusiasts with clean layout and mobile adaptation." data-ge="მოტო-ტურებისა და მოყვარულებისთვის აწყობილი სავიზიტო ვებსაიტი სრული მობილური ადაპტაციით.">
-              Responsive landing page built for motorcycle tours and enthusiasts with clean layout and mobile adaptation.
+            <p data-en="Modern landing page designed for motorcycle tours and outdoor experiences with full mobile responsiveness."
+               data-ge="თანამედროვე სავიზიტო ვებსაიტი მოტო-ტურებისა და თავგადასავლებისთვის სრული მობილური ადაპტაციით.">
+              Modern landing page designed for motorcycle tours and outdoor experiences with full mobile responsiveness.
             </p>
           </div>
-          <div class="card-links">
-            <a href="https://kikvadzemisho1-sys.github.io/moto-adventures/" target="_blank" data-en="Live Demo ↗" data-ge="საიტის ნახვა ↗">Live Demo ↗</a>
-            <a href="https://github.com/kikvadzemisho1-sys/moto-adventures" target="_blank">Code</a>
+          <div class="card-footer">
+            <a href="https://kikvadzemisho1-sys.github.io/moto-adventures/" target="_blank" class="link-accent" data-en="Live Preview ↗" data-ge="საიტის ნახვა ↗">Live Preview ↗</a>
+            <a href="https://github.com/kikvadzemisho1-sys/moto-adventures" target="_blank" class="link-muted">GitHub</a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="bento-card">
           <div>
-            <h3>Coffee Right & Cafe Menu</h3>
-            <p data-en="Digital menu and cafe showcase ideal for QR-code table scanning and fast mobile browsing." data-ge="ციფრული მენიუ და კაფეს სავიზიტო გვერდი — იდეალურია მაგიდის QR კოდისთვის.">
-              Digital menu and cafe showcase ideal for QR-code table scanning and fast mobile browsing.
+            <div class="card-icon">02</div>
+            <h3>Coffee Right</h3>
+            <p data-en="Digital menu and cafe showcase crafted for fast mobile browsing via table QR codes."
+               data-ge="ციფრული მენიუ და კაფეს სავიზიტო გვერდი — იდეალურია მაგიდის QR კოდის დასკანერებისთვის.">
+              Digital menu and cafe showcase crafted for fast mobile browsing via table QR codes.
             </p>
           </div>
-          <div class="card-links">
-            <a href="https://kikvadzemisho1-sys.github.io/Coffee-Right/" target="_blank" data-en="Live Demo ↗" data-ge="საიტის ნახვა ↗">Live Demo ↗</a>
-            <a href="https://github.com/kikvadzemisho1-sys/Coffee-Right" target="_blank">Code</a>
+          <div class="card-footer">
+            <a href="https://kikvadzemisho1-sys.github.io/Coffee-Right/" target="_blank" class="link-accent" data-en="Live Preview ↗" data-ge="საიტის ნახვა ↗">Live Preview ↗</a>
+            <a href="https://github.com/kikvadzemisho1-sys/Coffee-Right" target="_blank" class="link-muted">GitHub</a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="bento-card">
           <div>
+            <div class="card-icon">03</div>
             <h3>Bakery Shop</h3>
-            <p data-en="Clean product showcase and catalog layout for a local bakery or small food business." data-ge="პროდუქციის კატალოგი და სავიზიტო გვერდი საცხობისა და კვების ობიექტებისთვის.">
-              Clean product showcase and catalog layout for a local bakery or small food business.
+            <p data-en="Clean product showcase and visual catalog tailored for bakeries, pastry shops, and cafes."
+               data-ge="პროდუქციის ვიზუალური კატალოგი საცხობების, საკონდიტროებისა და კვების ობიექტებისთვის.">
+              Clean product showcase and visual catalog tailored for bakeries, pastry shops, and cafes.
             </p>
           </div>
-          <div class="card-links">
-            <a href="https://kikvadzemisho1-sys.github.io/bakery-shop/" target="_blank" data-en="Live Demo ↗" data-ge="საიტის ნახვა ↗">Live Demo ↗</a>
-            <a href="https://github.com/kikvadzemisho1-sys/bakery-shop" target="_blank">Code</a>
+          <div class="card-footer">
+            <a href="https://kikvadzemisho1-sys.github.io/bakery-shop/" target="_blank" class="link-accent" data-en="Live Preview ↗" data-ge="საიტის ნახვა ↗">Live Preview ↗</a>
+            <a href="https://github.com/kikvadzemisho1-sys/bakery-shop" target="_blank" class="link-muted">GitHub</a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="bento-card">
           <div>
+            <div class="card-icon">04</div>
             <h3>Flower Shop Showcase</h3>
-            <p data-en="Visual product grid and ordering-ready layout designed for boutique shops and online pages." data-ge="ვიზუალური კატალოგი ყვავილების მაღაზიისა და ონლაინ გაყიდვების გვერდებისთვის.">
-              Visual product grid and ordering-ready layout designed for boutique shops and online pages.
+            <p data-en="Elegant product grid layout built for boutique stores and Instagram-based businesses."
+               data-ge="ელეგანტური პროდუქციის ბადე ბუტიკებისა და Instagram-ზე მოქმედი ონლაინ მაღაზიებისთვის.">
+              Elegant product grid layout built for boutique stores and Instagram-based businesses.
             </p>
           </div>
-          <div class="card-links">
-            <a href="https://kikvadzemisho1-sys.github.io/flower-shop-practicee/" target="_blank" data-en="Live Demo ↗" data-ge="საიტის ნახვა ↗">Live Demo ↗</a>
-            <a href="https://github.com/kikvadzemisho1-sys/flower-shop-practicee" target="_blank">Code</a>
+          <div class="card-footer">
+            <a href="https://kikvadzemisho1-sys.github.io/flower-shop-practicee/" target="_blank" class="link-accent" data-en="Live Preview ↗" data-ge="საიტის ნახვა ↗">Live Preview ↗</a>
+            <a href="https://github.com/kikvadzemisho1-sys/flower-shop-practicee" target="_blank" class="link-muted">GitHub</a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="bento-card">
           <div>
+            <div class="card-icon">05</div>
             <h3>Service Pricing Table</h3>
-            <p data-en="Structured pricing comparison component ready for salons, studios, and service businesses." data-ge="ფასებისა და პაკეტების შესადარებელი ბლოკი სალონების, სტუდიებისა და სერვისებისთვის.">
-              Structured pricing comparison component ready for salons, studios, and service businesses.
+            <p data-en="Interactive pricing and package comparison layout ready for salons, studios, and workshops."
+               data-ge="პაკეტებისა და ფასების შესადარებელი ბლოკი სალონების, სტუდიებისა და სერვისებისთვის.">
+              Interactive pricing and package comparison layout ready for salons, studios, and workshops.
             </p>
           </div>
-          <div class="card-links">
-            <a href="https://kikvadzemisho1-sys.github.io/pricing-table/" target="_blank" data-en="Live Demo ↗" data-ge="საიტის ნახვა ↗">Live Demo ↗</a>
-            <a href="https://github.com/kikvadzemisho1-sys/pricing-table" target="_blank">Code</a>
+          <div class="card-footer">
+            <a href="https://kikvadzemisho1-sys.github.io/pricing-table/" target="_blank" class="link-accent" data-en="Live Preview ↗" data-ge="საიტის ნახვა ↗">Live Preview ↗</a>
+            <a href="https://github.com/kikvadzemisho1-sys/pricing-table" target="_blank" class="link-muted">GitHub</a>
           </div>
         </div>
 
-        <div class="card">
+        <div class="bento-card">
           <div>
+            <div class="card-icon">06</div>
             <h3>Git Practice Terminal</h3>
-            <p data-en="Interactive front-end interface simulating terminal commands and developer workflows." data-ge="ინტერაქტიული ვებ-ინტერფეისი ტერმინალის ბრძანებების სიმულაციით.">
-              Interactive front-end interface simulating terminal commands and developer workflows.
+            <p data-en="Browser-based developer terminal UI demonstrating interactive front-end state and styling."
+               data-ge="ინტერაქტიული დეველოპერული ტერმინალის ინტერფეისი ბრაუზერში.">
+              Browser-based developer terminal UI demonstrating interactive front-end state and styling.
             </p>
           </div>
-          <div class="card-links">
-            <a href="https://kikvadzemisho1-sys.github.io/git-practice-terminal/" target="_blank" data-en="Live Demo ↗" data-ge="საიტის ნახვა ↗">Live Demo ↗</a>
-            <a href="https://github.com/kikvadzemisho1-sys/git-practice-terminal" target="_blank">Code</a>
+          <div class="card-footer">
+            <a href="https://kikvadzemisho1-sys.github.io/git-practice-terminal/" target="_blank" class="link-accent" data-en="Live Preview ↗" data-ge="საიტის ნახვა ↗">Live Preview ↗</a>
+            <a href="https://github.com/kikvadzemisho1-sys/git-practice-terminal" target="_blank" class="link-muted">GitHub</a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section id="services">
-      <h2 class="section-title" data-en="What I Can Build For You" data-ge="რით შემიძლია დაგეხმაროთ">What I Can Build For You</h2>
-      <p class="section-subtitle" data-en="Fast, budget-friendly digital solutions without recurring monthly platform fees." data-ge="სწრაფი და ბიუჯეტური ციფრული გადაწყვეტილებები ყოველთვიური სააბონენტო გადასახადების გარეშე.">
-        Fast, budget-friendly digital solutions without recurring monthly platform fees.
-      </p>
-      <div class="grid">
-        <div class="card">
-          <h3 data-en="Business Landing Pages" data-ge="სავიზიტო ვებსაიტები (Landing Page)">Business Landing Pages</h3>
-          <p data-en="One-page responsive websites with services, gallery, Google Maps location, and direct WhatsApp/Messenger buttons. Hosted for free." data-ge="ერთგვერდიანი საიტები სერვისებით, გალერეით, რუკითა და WhatsApp/Messenger ღილაკებით. უფასო ჰოსტინგზე.">
-            One-page responsive websites with services, gallery, Google Maps location, and direct WhatsApp/Messenger buttons. Hosted for free.
-          </p>
+    <section id="services" class="reveal">
+      <div class="section-head">
+        <div class="section-label" data-en="Solutions" data-ge="სერვისები">Solutions</div>
+        <h2 class="section-title" data-en="How I Can Help Your Business" data-ge="რით შემიძლია დაგეხმაროთ">How I Can Help Your Business</h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div>
+            <div class="price-tag" data-en="120–180 GEL • One-Time" data-ge="120–180 ლარი • ერთჯერადად">120–180 GEL • One-Time</div>
+            <h3 data-en="Business Landing Page" data-ge="სავიზიტო ვებსაიტი (Landing Page)">Business Landing Page</h3>
+            <p data-en="Fast, mobile-ready website with your services, photos, Google Maps location, and direct WhatsApp/Messenger buttons. Hosted with zero monthly fees."
+               data-ge="სწრაფი, მობილურზე მორგებული საიტი თქვენი სერვისებით, ფოტოებით, რუკითა და WhatsApp/Messenger ღილაკებით — ყოველთვიური გადასახადის გარეშე.">
+              Fast, mobile-ready website with your services, photos, Google Maps location, and direct WhatsApp/Messenger buttons. Hosted with zero monthly fees.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <h3 data-en="Digital QR Menus & Catalogs" data-ge="ციფრული QR მენიუები და კატალოგები">Digital QR Menus & Catalogs</h3>
-          <p data-en="Mobile-first price lists and menus for cafes, bars, salons, and workshops accessible via QR scan." data-ge="მობილურზე მორგებული მენიუები და პრაის-ლისტები კაფეების, სალონებისა და სერვისებისთვის.">
-            Mobile-first price lists and menus for cafes, bars, salons, and workshops accessible via QR scan.
-          </p>
+
+        <div class="bento-card">
+          <div>
+            <div class="price-tag" data-en="100–150 GEL • One-Time" data-ge="100–150 ლარი • ერთჯერადად">100–150 GEL • One-Time</div>
+            <h3 data-en="Digital QR Menu & Price List" data-ge="ციფრული QR მენიუ და პრაის-ლისტი">Digital QR Menu & Price List</h3>
+            <p data-en="Instant mobile catalog for cafes, bars, salons, and auto services. Customers scan a QR code and browse prices immediately."
+               data-ge="მობილურზე მორგებული მენიუ ან ფასების სია კაფეების, სალონებისა და სერვისებისთვის — QR კოდის დასკანერებით.">
+              Instant mobile catalog for cafes, bars, salons, and auto services. Customers scan a QR code and browse prices immediately.
+            </p>
+          </div>
         </div>
-        <div class="card">
-          <h3 data-en="Custom Staff Booking Android Apps" data-ge="პერსონალის ჯავშნების Android აპლიკაცია">Custom Staff Booking Android Apps</h3>
-          <p data-en="Simple internal scheduling apps tailored to your rooms, studios, or specialists — one-time setup, no monthly subscription." data-ge="შიდა კალენდრისა და ჯავშნების აპლიკაცია თქვენს ოთახებსა ან ოსტატებზე მორგებულად — ერთჯერადი გადახდით.">
-            Simple internal scheduling apps tailored to your rooms, studios, or specialists — one-time setup, no monthly subscription.
-          </p>
+
+        <div class="bento-card">
+          <div>
+            <div class="price-tag" data-en="150–250 GEL • One-Time" data-ge="150–250 ლარი • ერთჯერადად">150–250 GEL • One-Time</div>
+            <h3 data-en="Internal Booking Android App" data-ge="შიდა ჯავშნების Android აპლიკაცია">Internal Booking Android App</h3>
+            <p data-en="Custom staff scheduling app tailored to your studio, salon, or service bays. Replace paper logs forever without monthly SaaS bills."
+               data-ge="პერსონალზე მორგებული კალენდრისა და ჯავშნების აპლიკაცია თქვენი სტუდიისა თუ სალონისთვის — ერთჯერადი გადახდით.">
+              Custom staff scheduling app tailored to your studio, salon, or service bays. Replace paper logs forever without monthly SaaS bills.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- SKILLS -->
-    <section id="skills">
-      <h2 class="section-title" data-en="Tools & Skills" data-ge="ინსტრუმენტები და უნარები">Tools & Skills</h2>
-      <div class="skills-wrap">
-        <span class="skill-pill">HTML5</span>
-        <span class="skill-pill">CSS3 / Responsive Design</span>
-        <span class="skill-pill">JavaScript (Basics)</span>
-        <span class="skill-pill">Git & GitHub Pages</span>
-        <span class="skill-pill">Android Studio</span>
-        <span class="skill-pill">AI-Assisted Development (Claude API / Prompting)</span>
-        <span class="skill-pill">Manual QA & Cross-Device Testing</span>
-        <span class="skill-pill">Logo & Social Media Visuals</span>
-        <span class="skill-pill">Languages: Georgian, English, Russian</span>
+    <section id="skills" class="reveal">
+      <div class="section-head">
+        <div class="section-label" data-en="Capabilities" data-ge="უნარები">Capabilities</div>
+        <h2 class="section-title" data-en="Tools & Workflow" data-ge="ინსტრუმენტები და სამუშაო პროცესი">Tools & Workflow</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-badge">HTML5 & Semantic Markup</div>
+        <div class="skill-badge">CSS3 / Flexbox / Grid</div>
+        <div class="skill-badge">Responsive Mobile-First Design</div>
+        <div class="skill-badge">JavaScript (DOM & UI Logic)</div>
+        <div class="skill-badge">Git & GitHub Pages</div>
+        <div class="skill-badge">Android Studio App Building</div>
+        <div class="skill-badge">AI-Assisted Dev (Claude / Prompting)</div>
+        <div class="skill-badge">Manual QA & Cross-Device Testing</div>
+        <div class="skill-badge">Logo & Social Branding</div>
+        <div class="skill-badge">Georgian • English • Russian</div>
       </div>
     </section>
   </main>
 
-  <!-- CONTACT -->
-  <footer id="contact" class="container">
-    <h2 class="section-title" data-en="Let's Work Together" data-ge="დამიკავშირდით">Let's Work Together</h2>
-    <p class="section-subtitle" data-en="Need a fast website, QR menu, or internal booking app? Reach out directly." data-ge="გჭირდებათ სწრაფი საიტი, QR მენიუ ან ჯავშნების აპლიკაცია? მომწერეთ პირდაპირ.">
-      Need a fast website, QR menu, or internal booking app? Reach out directly.
-    </p>
-    <div class="contact-links">
-      <a href="https://github.com/kikvadzemisho1-sys" target="_blank" class="btn-secondary">GitHub</a>
-      <!-- აქ ჩასვი შენი LinkedIn-ისა და Facebook/WhatsApp-ის ლინკები -->
-      <a href="https://www.linkedin.com/" target="_blank" class="btn-secondary">LinkedIn</a>
-      <a href="mailto:kikvadzemisho1@gmail.com" class="btn-primary" data-en="Send Email" data-ge="ელ-ფოსტის გაგზავნა">Send Email</a>
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="section-label" data-en="Contact" data-ge="კონტაქტი">Contact</div>
+      <h2 class="section-title" data-en="Ready to Launch Your Project?" data-ge="მზად ხართ პროექტის დასაწყებად?">Ready to Launch Your Project?</h2>
+      <p style="color: var(--muted); max-width: 520px; margin: 12px auto 0;"
+         data-en="Message me on LinkedIn, check my GitHub, or copy my email below to discuss a website, QR menu, or custom booking app."
+         data-ge="მომწერეთ LinkedIn-ზე, ნახეთ ჩემი GitHub ან დააკოპირეთ ელ-ფოსტა სწრაფი კავშირისთვის.">
+        Message me on LinkedIn, check my GitHub, or copy my email below to discuss a website, QR menu, or custom booking app.
+      </p>
+      <div class="footer-btns">
+        <a href="https://github.com/kikvadzemisho1-sys" target="_blank" class="btn-ghost">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" class="btn-ghost">LinkedIn</a>
+        <button class="btn-primary" id="copyEmailBtn" data-en="Copy Email: kikvadzemisho1@gmail.com" data-ge="ელ-ფოსტის კოპირება: kikvadzemisho1@gmail.com">
+          Copy Email: kikvadzemisho1@gmail.com
+        </button>
+      </div>
     </div>
   </footer>
 
   <script>
+    // Language Switcher
     const toggleBtn = document.getElementById('langToggle');
     let currentLang = 'en';
 
@@ -523,6 +798,24 @@
         el.textContent = el.getAttribute(`data-${currentLang}`);
       });
     });
+
+    // Copy Email Button
+    const copyBtn = document.getElementById('copyEmailBtn');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('kikvadzemisho1@gmail.com');
+      const original = copyBtn.textContent;
+      copyBtn.textContent = currentLang === 'en' ? '✓ Email Copied!' : '✓ ელ-ფოსტა დაკოპირდა!';
+      setTimeout(() => { copyBtn.textContent = original; }, 2200);
+    });
+
+    // Scroll Reveal Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
